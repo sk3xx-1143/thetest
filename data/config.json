@@ -1,0 +1,11 @@
+{
+  "site_name": "WattWise",
+  "tagline": "What does it actually cost to run?",
+  "base_url": "https://sk3xx-1143.github.io/thetest",
+  "currency": "£",
+  "default_price_per_kwh": 0.25,
+  "price_note": "Default is an approximate UK unit rate. Enter the rate from your own bill for an exact figure.",
+  "amazon_tag": "",
+  "amazon_domain": "www.amazon.co.uk",
+  "goatcounter_code": ""
+}

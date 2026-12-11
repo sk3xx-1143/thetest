@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WattWise: appliance running cost calculator (UK)</title>
+<meta name="description" content="Free calculator: how much does it cost to run a kettle, heater, tumble dryer and more? Per hour, day and year.">
+<link rel="canonical" href="https://sk3xx-1143.github.io/thetest/">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">WattWise</a>
+<nav><a href="index.html#all">Appliances</a><a href="guides/index.html">Guides</a><a href="about.html">About</a></nav></header>
+<main>
+<h1>What does it actually cost to run?</h1>
+<p class="lede">Free calculator for the running cost of any electrical appliance. Enter the wattage, how long you use it, and your unit rate.</p>
+<section class="calc" data-calc>
+<h2>Running cost calculator</h2>
+<div class="fields">
+<label>Power (watts)<input type="number" min="0" step="any" name="watts" value="1000" inputmode="decimal"></label>
+<label>Hours used per day<input type="number" min="0" step="any" name="hours" value="1" inputmode="decimal"></label>
+<label>Price per kWh (£)<input type="number" min="0" step="0.001" name="price" value="0.25" inputmode="decimal"></label>
+</div>
+<table class="result"><tbody>
+<tr><th>Per hour</th><td data-out="hour">–</td></tr>
+<tr><th>Per day</th><td data-out="day">–</td></tr>
+<tr><th>Per month</th><td data-out="month">–</td></tr>
+<tr><th>Per year</th><td data-out="year">–</td></tr>
+</tbody></table>
+<p class="note">Default is an approximate UK unit rate. Enter the rate from your own bill for an exact figure.</p>
+</section>
+<h2 id="all">Running cost per hour by appliance</h2>
+<p class="small">At £0.25/kWh. Tap an appliance for daily and yearly figures.</p>
+<table class="list"><thead><tr><th>Appliance</th><th>Typical power</th><th>Per hour</th></tr></thead><tbody><tr><td><a href="appliance/air-fryer.html">Air Fryer</a></td><td>1,500 W</td><td>37.5p</td></tr><tr><td><a href="appliance/dehumidifier.html">Dehumidifier</a></td><td>300 W</td><td>7.5p</td></tr><tr><td><a href="appliance/dehumidifier-desiccant.html">Desiccant Dehumidifier</a></td><td>650 W</td><td>16.2p</td></tr><tr><td><a href="appliance/dishwasher.html">Dishwasher</a></td><td>1,800 W</td><td>45.0p</td></tr><tr><td><a href="appliance/electric-blanket.html">Electric Blanket</a></td><td>60 W</td><td>1.5p</td></tr><tr><td><a href="appliance/electric-heater.html">Electric Heater (2kW)</a></td><td>2,000 W</td><td>50.0p</td></tr><tr><td><a href="appliance/electric-oven.html">Electric Oven</a></td><td>2,400 W</td><td>60.0p</td></tr><tr><td><a href="appliance/electric-shower.html">Electric Shower</a></td><td>9,000 W</td><td>£2.25</td></tr><tr><td><a href="appliance/fridge-freezer.html">Fridge Freezer</a></td><td>150 W</td><td>3.8p</td></tr><tr><td><a href="appliance/games-console.html">Games Console</a></td><td>200 W</td><td>5.0p</td></tr><tr><td><a href="appliance/gaming-pc.html">Gaming PC</a></td><td>400 W</td><td>10.0p</td></tr><tr><td><a href="appliance/hair-dryer.html">Hair Dryer</a></td><td>2,000 W</td><td>50.0p</td></tr><tr><td><a href="appliance/heated-airer.html">Heated Clothes Airer</a></td><td>250 W</td><td>6.2p</td></tr><tr><td><a href="appliance/electric-car-charger.html">Home EV Charger (7kW)</a></td><td>7,000 W</td><td>£1.75</td></tr><tr><td><a href="appliance/immersion-heater.html">Immersion Heater</a></td><td>3,000 W</td><td>75.0p</td></tr><tr><td><a href="appliance/kettle.html">Kettle</a></td><td>3,000 W</td><td>75.0p</td></tr><tr><td><a href="appliance/led-bulb.html">LED Light Bulb</a></td><td>8 W</td><td>0.2p</td></tr><tr><td><a href="appliance/laptop.html">Laptop</a></td><td>50 W</td><td>1.2p</td></tr><tr><td><a href="appliance/microwave.html">Microwave</a></td><td>900 W</td><td>22.5p</td></tr><tr><td><a href="appliance/oil-filled-radiator.html">Oil-Filled Radiator</a></td><td>1,500 W</td><td>37.5p</td></tr><tr><td><a href="appliance/slow-cooker.html">Slow Cooker</a></td><td>200 W</td><td>5.0p</td></tr><tr><td><a href="appliance/tv.html">TV</a></td><td>100 W</td><td>2.5p</td></tr><tr><td><a href="appliance/tumble-dryer.html">Tumble Dryer</a></td><td>2,500 W</td><td>62.5p</td></tr><tr><td><a href="appliance/washing-machine.html">Washing Machine</a></td><td>2,000 W</td><td>50.0p</td></tr><tr><td><a href="appliance/wifi-router.html">Wi-Fi Router</a></td><td>10 W</td><td>0.2p</td></tr></tbody></table>
+</main>
+<footer>
+<p>Figures are estimates: real usage varies by model, settings and how long things actually run. Check your own bill for your unit rate.</p>
+<p><a href="about.html#disclosure">Affiliate disclosure</a> · <a href="privacy.html">Privacy</a> · Updated 2026-12-11</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

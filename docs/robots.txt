@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sk3xx-1143.github.io/thetest/sitemap.xml
