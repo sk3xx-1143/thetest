@@ -5,6 +5,12 @@
 - Why: £0 to run (static site), evergreen search demand ("how much does X cost to run"), fully buildable by the agent, low ethical risk.
 - Rejected: dropshipping on Vinted (breaks Vinted's rules for private sellers; needs stock money and customer service).
 
+## Owner context
+- Owner lives in the Netherlands, speaks English only. All content and docs stay in English.
+- Site audience stays UK/English-speaking (bigger English search market). Payouts go to the owner's NL bank account.
+- **Budget: €0.** Spend nothing until the project has earned money; after that, only from earnings, and ask the owner first.
+- **Token budget is limited** (shared €20 plan). Daily runs must be short: one small improvement, minimal file reading, no browsing unless needed, no big rewrites, no subagents.
+
 ## Rules for every daily run
 1. Read this file, `USER_TODO.md`, `metrics.json`.
 2. Make ONE concrete, genuinely useful improvement (examples below). No filler or thin pages.
@@ -32,3 +38,4 @@
 
 ## Log
 - 2026-12-11: Built site v1: calculator home, 25 appliance pages, 1 guide, about/disclosure, privacy, sitemap. Waiting on user TODO 1–4.
+- 2026-12-11: Schedule moved to ~07:00 Amsterdam. Budget rule (€0 until earnings) and lean-run rule added.
