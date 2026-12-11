@@ -10,6 +10,6 @@ Tick these off by editing this file (change `[ ]` to `[x]`). The daily run reads
 - [ ] **3. Amazon Associates UK** (free): affiliate-program.amazon.co.uk. Put your tracking ID (ends `-21`) in `amazon_tag` in `data/config.json`.
       Note: Amazon closes accounts with no qualifying sales within 180 days, so do this *after* the site has some traffic (step 4 first is fine).
 - [ ] **4. Google Search Console** (free): add the site URL, verify, submit `sitemap.xml`. This is how Google finds the pages.
-- [ ] **5. Monthly: report earnings.** Add a line to `metrics.json → earnings` (date, source, amount). The daily run uses it to decide what's working.
+- [ ] **5. Monthly: report earnings.** Add a line to `metrics.json → earnings` (date, source, amount). Note: once the repo is public this file is public too, so use rough bands (e.g. "£0–10") if you prefer. The daily run uses it to decide what's working.
 
 Cost so far: £0.

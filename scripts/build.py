@@ -58,7 +58,7 @@ def page(path, title, desc, body, depth):
 </main>
 <footer>
 <p>Figures are estimates: real usage varies by model, settings and how long things actually run. Check your own bill for your unit rate.</p>
-<p><a href="{up}about.html#disclosure">Affiliate disclosure</a> · <a href="{up}privacy.html">Privacy</a> · Updated {date.today().isoformat()}</p>
+<p><a href="{up}about.html#disclosure">Affiliate disclosure</a> · <a href="{up}privacy.html">Privacy</a></p>
 </footer>
 <script src="{up}app.js"></script>
 </body>
@@ -158,10 +158,11 @@ Check the rating plate on your own appliance for its wattage.</p>
                       "Free calculator: how much does it cost to run a kettle, heater, tumble dryer and more? Per hour, day and year.",
                       home, 0))
 
+    amazon_line = " As an Amazon Associate we earn from qualifying purchases." if cfg["amazon_tag"] else ""
     pages.append(page("about.html", f"About {cfg['site_name']}", "About this site and affiliate disclosure.", f"""<h1>About</h1>
 <p>{esc(cfg['site_name'])} is a free set of calculators that estimate what household appliances cost to run. Figures use typical wattages and a default unit rate; your own costs depend on your appliance and tariff.</p>
 <h2 id="disclosure">Affiliate disclosure</h2>
-<p>Some links are affiliate links, including Amazon. As an Amazon Associate we earn from qualifying purchases. This costs you nothing extra. We don't accept payment for recommendations, and we don't claim to have tested products we link to.</p>""", 0))
+<p>Some links on this site may be affiliate links.{amazon_line} This costs you nothing extra. We don't accept payment for recommendations, and we don't claim to have tested products we link to.</p>""", 0))
 
     pages.append(page("privacy.html", "Privacy", "Privacy policy.", """<h1>Privacy</h1>
 <p>No accounts, no forms, no cookies set by this site. Calculations run in your browser and are not sent anywhere.</p>
