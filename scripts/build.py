@@ -58,7 +58,7 @@ def page(path, title, desc, body, depth):
 </main>
 <footer>
 <p>Figures are estimates: real usage varies by model, settings and how long things actually run. Check your own bill for your unit rate.</p>
-<p><a href="{up}about.html#disclosure">Affiliate disclosure</a> · <a href="{up}privacy.html">Privacy</a></p>
+<p><a href="{up}about.html#disclosure">Affiliate disclosure</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}legal.html">Legal</a></p>
 </footer>
 <script src="{up}app.js"></script>
 </body>
@@ -167,6 +167,15 @@ Check the rating plate on your own appliance for its wattage.</p>
     pages.append(page("privacy.html", "Privacy", "Privacy policy.", """<h1>Privacy</h1>
 <p>No accounts, no forms, no cookies set by this site. Calculations run in your browser and are not sent anywhere.</p>
 <p>We may use privacy-friendly, cookie-free page-view counting (GoatCounter) to see which pages are useful. Affiliate links take you to third-party sites with their own privacy policies.</p>""", 0))
+
+    L = cfg["legal"]
+    rows = [("Business", L["trade_name"]), ("KVK number", L["kvk_number"]), ("VAT (BTW) number", L["btw_id"]),
+            ("Address", L["address"]), ("Email", L["contact_email"])]
+    filled = "".join(f"<tr><th>{k}</th><td>{esc(v)}</td></tr>" for k, v in rows if v)
+    legal = (f"<p>This website is operated by:</p><table>{filled}</table>" if filled
+             else "<p>Operator details will be listed here.</p>")
+    pages.append(page("legal.html", "Legal information", "Website operator details.",
+                      f"<h1>Legal information</h1>{legal}", 0))
 
     # SEO files
     urls = "".join(f"<url><loc>{esc(BASE)}/{p.replace('index.html', '')}</loc></url>" for p in pages)

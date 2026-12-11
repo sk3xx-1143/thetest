@@ -9,7 +9,9 @@
 - Owner lives in the Netherlands, speaks English only. All content and docs stay in English.
 - Site audience stays UK/English-speaking (bigger English search market). Payouts go to the owner's NL bank account.
 - **Budget: €0.** Spend nothing until the project has earned money; after that, only from earnings, and ask the owner first.
-- **Token budget is limited** (shared €20 plan). Daily runs must be short: one small improvement, minimal file reading, no browsing unless needed, no big rewrites, no subagents.
+- **Token budget: ~20% of a shared €20 plan.** Daily runs must be short: one small improvement, minimal file reading, no browsing unless needed, no big rewrites, no subagents.
+- **Repo is PUBLIC.** Never commit: owner's personal name, private email, BSN, bank details, passwords, API keys, account logins, exact earnings. Earnings as bands only. Legal operator info lives only in `data/config.json → legal` and is shown only on legal.html (not front page).
+- Owner time: max ~30 min/week. Owner wants to be hands-off; batch any requests into USER_TODO.md.
 
 ## Rules for every daily run
 1. Read this file, `USER_TODO.md`, `metrics.json`.
@@ -38,4 +40,5 @@
 
 ## Log
 - 2026-12-11: Built site v1: calculator home, 25 appliance pages, 1 guide, about/disclosure, privacy, sitemap. Waiting on user TODO 1–4.
+- 2026-12-11: Repo made public. Added Legal page (empty until owner fills config), .gitignore, privacy rules. Pages must be enabled by owner (API blocked).
 - 2026-12-11: Schedule moved to ~07:00 Amsterdam. Budget rule (€0 until earnings) and lean-run rule added.

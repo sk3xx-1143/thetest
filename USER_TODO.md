@@ -1,15 +1,15 @@
-# Things only you can do (in priority order)
+# Things only you can do (~30 min/week max)
 
-Tick these off by editing this file (change `[ ]` to `[x]`). The daily run reads it.
+Tick items by changing `[ ]` to `[x]` (edit on GitHub, or just tell Claude in chat). Daily runs read this file.
+**This repo is public: never put passwords, bank details, BSN, private email or exact earnings here.**
 
-- [ ] **1. Make the site live (free).** Repo → Settings → General → Danger Zone → *Change visibility* → Public.
-      Then Settings → Pages → Source: *Deploy from a branch* → Branch `main`, folder `/docs` → Save.
-      Site URL becomes `https://sk3xx-1143.github.io/thetest/`.
-      *(Private repos need paid GitHub for Pages. Alternative: connect a free Cloudflare Pages account to this repo, output folder `docs`.)*
-- [ ] **2. Free traffic stats.** Sign up at goatcounter.com (free, no cookies). Put your code (the `xxx` in `xxx.goatcounter.com`) into `goatcounter_code` in `data/config.json`.
-- [ ] **3. Amazon Associates UK** (free): affiliate-program.amazon.co.uk. Put your tracking ID (ends `-21`) in `amazon_tag` in `data/config.json`.
-      Note: Amazon closes accounts with no qualifying sales within 180 days, so do this *after* the site has some traffic (step 4 first is fine).
-- [ ] **4. Google Search Console** (free): add the site URL, verify, submit `sitemap.xml`. This is how Google finds the pages.
-- [ ] **5. Monthly: report earnings.** Add a line to `metrics.json → earnings` (date, source, amount). Note: once the repo is public this file is public too, so use rough bands (e.g. "£0–10") if you prefer. The daily run uses it to decide what's working.
+- [x] Make repo public
+- [ ] **1. Turn on the site (1 min):** Repo → Settings → Pages → Source *Deploy from a branch* → `main` / `/docs` → Save.
+- [ ] **2. Project email (5 min):** create a free email just for this project (Gmail or Proton). Use it for every sign-up below and as the public contact email.
+- [ ] **3. Legal details (2 min):** fill `legal` in `data/config.json` (or send them in chat): trade name, KVK number, BTW-id (the *btw-identificatienummer*, NOT the old one containing your BSN), business address, project email. They appear only on the separate Legal page. Leave your personal name out unless your trade name is your name.
+- [ ] **4. GoatCounter (3 min, free):** goatcounter.com, sign up with the project email, put the site code in `goatcounter_code` in `data/config.json`.
+- [ ] **5. Google Search Console (5 min, free):** add `https://sk3xx-1143.github.io/thetest/`, verify with the HTML-tag method (send Claude the tag), submit `sitemap.xml`.
+- [ ] **6. Later, once GoatCounter shows visitors: Amazon Associates UK (15 min, free).** Use your eenmanszaak details + Dutch bank account. Put the tracking ID (ends `-21`) in `amazon_tag`.
+- [ ] **Monthly:** add earnings to `metrics.json → earnings` as a band only (e.g. `"£0-10"`).
 
-Cost so far: £0.
+Money spent so far: €0.

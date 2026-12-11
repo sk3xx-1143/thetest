@@ -7,5 +7,13 @@
   "price_note": "Default is an approximate UK unit rate. Enter the rate from your own bill for an exact figure.",
   "amazon_tag": "",
   "amazon_domain": "www.amazon.co.uk",
-  "goatcounter_code": ""
+  "goatcounter_code": "",
+  "legal": {
+    "_note": "PUBLIC: everything here is shown on docs/legal.html. Only fill what Dutch law requires for a business website (BW 3:15d).",
+    "trade_name": "",
+    "kvk_number": "",
+    "btw_id": "",
+    "address": "",
+    "contact_email": ""
+  }
 }
