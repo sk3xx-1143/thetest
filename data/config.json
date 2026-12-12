@@ -5,7 +5,7 @@
   "currency": "£",
   "default_price_per_kwh": 0.25,
   "price_note": "Default is an approximate UK unit rate. Enter the rate from your own bill for an exact figure.",
-  "amazon_tag": "",
+  "amazon_tag": "wattwiseuk-21",
   "amazon_domain": "www.amazon.co.uk",
   "goatcounter_code": "abvnwattwise",
   "legal": {
