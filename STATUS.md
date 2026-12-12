@@ -19,6 +19,7 @@
 3. Edit `data/*` or `scripts/build.py`, run `python3 scripts/build.py`, check it builds.
 4. Append a line to the log below; update `metrics.json → pages_by_date` if page count changed.
 5. Commit and push to `main` (user authorised direct commits to `main`).
+6. End with a report to the owner: **Done today** / **How this makes money** (1–2 honest lines) / **Your next step**.
 - Never: fake reviews, "we tested" claims, fabricated prices/stats, spam, anything needing user money without asking.
 - Affiliate disclosure must stay on every page with links.
 - If a user TODO is still unticked, just note it in the log. Don't nag.
