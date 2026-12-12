@@ -39,7 +39,7 @@ Remove a line only when the owner confirms it is done.
 
 ## Rules for every daily run
 1. Read this file, `USER_TODO.md`, `metrics.json`.
-2. Make ONE concrete, genuinely useful improvement (examples below). No filler or thin pages.
+2. Make ONE concrete, genuinely useful improvement. **On Sundays this is the next new income stream from the pipeline (see Growth plan); 1st of month = monthly review.** No filler or thin pages.
 3. Edit `data/*` or `scripts/build.py`, run `python3 scripts/build.py`, check it builds.
 4. Append a line to the log below; update `metrics.json → pages_by_date` if page count changed.
 5. Commit and push to `main` (user authorised direct commits to `main`). If pages were added/changed, wait ~1 min then run `python3 scripts/indexnow.py`.
