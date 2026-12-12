@@ -24,14 +24,13 @@
 - If a user TODO is still unticked, just note it in the log. Don't nag.
 
 ## Improvement ideas backlog (take from the top, add new ones)
-- Guide: cheapest way to heat one room (heater vs. oil radiator vs. electric blanket comparison using site data)
-- Guide: tumble dryer vs. heated airer vs. dehumidifier for drying clothes
-- Guide: air fryer vs. oven vs. microwave vs. slow cooker cost per meal
-- Guide: Economy 7 / off-peak tariffs: when they save money
-- Comparison tool: pick two appliances, see cost side by side
-- Standby / vampire power page (many devices, small draws)
-- Add more appliances (e.g. coffee machine, electric hob, fan, aircon, chest freezer, iron, vacuum, 3D printer, aquarium heater, hot tub)
-- Add FAQ structured data (JSON-LD) to appliance pages for search snippets
+- Link each appliance page to its related guide(s) (internal linking helps SEO)
+- Guide: is it cheaper to boil a kettle or use the hob / microwave for water
+- Guide: cost to run an electric heater vs. gas central heating for one room (keep claims generic; no invented gas prices, use {{PRICE}}-style inputs)
+- Guide: winter checklist: 10 free ways to cut the electricity bill
+- More appliances: towel rail, electric fireplace, fish tank pump, PS5/Xbox specific, monitor, soundbar, phone charger, electric toothbrush, ebike charger
+- Add Open Graph tags (og:title/description) for nicer link sharing
+- Guide tokens available: {{PRICE}}, {{W:slug}}, {{COST:slug:hours}}, {{COSTAT:slug:hours:pence}}, {{KWHCOST:kwh}}, {{AMAZON:query}}
 - Monthly: update `default_price_per_kwh` if the UK price cap changes (cite source in log)
 
 ## Decision checkpoints
@@ -41,4 +40,5 @@
 ## Log
 - 2026-12-11: Built site v1: calculator home, 25 appliance pages, 1 guide, about/disclosure, privacy, sitemap. Waiting on user TODO 1–4.
 - 2026-12-11: Repo made public. Added Legal page (empty until owner fills config), .gitignore, privacy rules. Pages must be enabled by owner (API blocked).
+- 2026-12-12: Big build batch: +12 appliances (37), compare tool, FAQ JSON-LD, 5 data-driven guides, guide tokens, home page guide links. 49 pages.
 - 2026-12-11: Schedule moved to ~07:00 Amsterdam. Budget rule (€0 until earnings) and lean-run rule added.

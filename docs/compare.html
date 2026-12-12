@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare appliance running costs side by side</title>
+<meta name="description" content="Pick two appliances and compare what they cost to run per hour, day, month and year.">
+<link rel="canonical" href="https://sk3xx-1143.github.io/thetest/compare.html">
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">WattWise</a>
+<nav><a href="index.html#all">Appliances</a><a href="compare.html">Compare</a><a href="guides/index.html">Guides</a><a href="about.html">About</a></nav></header>
+<main>
+<h1>Compare two appliances</h1>
+<p class="lede">Pick two appliances, adjust hours and wattage, and see which is cheaper to run.</p>
+<div class="compare"><div class="side"><label>Appliance A<select data-pick><option value="150|5">3D Printer</option><option value="1500|0.33">Air Fryer</option><option value="100|10">Aquarium Heater</option><option value="600|1.5">Bread Maker</option><option value="100|8">Chest Freezer</option><option value="1400|0.25">Coffee Machine</option><option value="300|6">Dehumidifier</option><option value="650|6">Desiccant Dehumidifier</option><option value="40|6">Desk Fan</option><option value="1800|1">Dishwasher</option><option value="60|1">Electric Blanket</option><option value="2000|4">Electric Heater (2kW)</option><option value="1800|0.5">Electric Hob (one ring)</option><option value="2400|1">Electric Oven</option><option value="9000|0.15">Electric Shower</option><option value="150|8">Fridge Freezer</option><option value="200|3">Games Console</option><option value="400|3">Gaming PC</option><option value="2000|0.15">Hair Dryer</option><option value="250|4">Heated Clothes Airer</option><option value="7000|3">Home EV Charger (7kW)</option><option value="3000|3">Hot Tub</option><option value="3000|1.5">Immersion Heater</option><option value="1800|0.4">Induction Hob (one zone)</option><option value="2400|0.3">Iron</option><option value="3000|0.2">Kettle</option><option value="8|5">LED Light Bulb</option><option value="50|6">Laptop</option><option value="900|0.15">Microwave</option><option value="1500|5">Oil-Filled Radiator</option><option value="1000|4">Portable Air Conditioner</option><option value="200|7">Slow Cooker</option><option value="100|5">TV</option><option value="2500|1">Tumble Dryer</option><option value="700|0.3">Vacuum Cleaner (corded)</option><option value="2000|0.5">Washing Machine</option><option value="10|24">Wi-Fi Router</option></select></label>
+<section class="calc" data-calc>
+
+<div class="fields">
+<label>Power (watts)<input type="number" min="0" step="any" name="watts" value="" inputmode="decimal"></label>
+<label>Hours used per day<input type="number" min="0" step="any" name="hours" value="" inputmode="decimal"></label>
+<label>Price per kWh (£)<input type="number" min="0" step="0.001" name="price" value="0.25" inputmode="decimal"></label>
+</div>
+<table class="result"><tbody>
+<tr><th>Per hour</th><td data-out="hour">–</td></tr>
+<tr><th>Per day</th><td data-out="day">–</td></tr>
+<tr><th>Per month</th><td data-out="month">–</td></tr>
+<tr><th>Per year</th><td data-out="year">–</td></tr>
+</tbody></table>
+<p class="note">Default is an approximate UK unit rate. Enter the rate from your own bill for an exact figure.</p>
+</section></div><div class="side"><label>Appliance B<select data-pick><option value="150|5">3D Printer</option><option value="1500|0.33">Air Fryer</option><option value="100|10">Aquarium Heater</option><option value="600|1.5">Bread Maker</option><option value="100|8">Chest Freezer</option><option value="1400|0.25">Coffee Machine</option><option value="300|6">Dehumidifier</option><option value="650|6">Desiccant Dehumidifier</option><option value="40|6">Desk Fan</option><option value="1800|1">Dishwasher</option><option value="60|1">Electric Blanket</option><option value="2000|4">Electric Heater (2kW)</option><option value="1800|0.5">Electric Hob (one ring)</option><option value="2400|1">Electric Oven</option><option value="9000|0.15">Electric Shower</option><option value="150|8">Fridge Freezer</option><option value="200|3">Games Console</option><option value="400|3">Gaming PC</option><option value="2000|0.15">Hair Dryer</option><option value="250|4">Heated Clothes Airer</option><option value="7000|3">Home EV Charger (7kW)</option><option value="3000|3">Hot Tub</option><option value="3000|1.5">Immersion Heater</option><option value="1800|0.4">Induction Hob (one zone)</option><option value="2400|0.3">Iron</option><option value="3000|0.2">Kettle</option><option value="8|5">LED Light Bulb</option><option value="50|6">Laptop</option><option value="900|0.15">Microwave</option><option value="1500|5">Oil-Filled Radiator</option><option value="1000|4">Portable Air Conditioner</option><option value="200|7">Slow Cooker</option><option value="100|5">TV</option><option value="2500|1">Tumble Dryer</option><option value="700|0.3">Vacuum Cleaner (corded)</option><option value="2000|0.5">Washing Machine</option><option value="10|24">Wi-Fi Router</option></select></label>
+<section class="calc" data-calc>
+
+<div class="fields">
+<label>Power (watts)<input type="number" min="0" step="any" name="watts" value="" inputmode="decimal"></label>
+<label>Hours used per day<input type="number" min="0" step="any" name="hours" value="" inputmode="decimal"></label>
+<label>Price per kWh (£)<input type="number" min="0" step="0.001" name="price" value="0.25" inputmode="decimal"></label>
+</div>
+<table class="result"><tbody>
+<tr><th>Per hour</th><td data-out="hour">–</td></tr>
+<tr><th>Per day</th><td data-out="day">–</td></tr>
+<tr><th>Per month</th><td data-out="month">–</td></tr>
+<tr><th>Per year</th><td data-out="year">–</td></tr>
+</tbody></table>
+<p class="note">Default is an approximate UK unit rate. Enter the rate from your own bill for an exact figure.</p>
+</section></div></div>
+</main>
+<footer>
+<p>Figures are estimates: real usage varies by model, settings and how long things actually run. Check your own bill for your unit rate.</p>
+<p><a href="about.html#disclosure">Affiliate disclosure</a> · <a href="privacy.html">Privacy</a> · <a href="legal.html">Legal</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

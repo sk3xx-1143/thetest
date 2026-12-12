@@ -36,7 +36,7 @@ def analytics():
             'async src="//gc.zgo.at/count.js"></script>')
 
 
-def page(path, title, desc, body, depth):
+def page(path, title, desc, body, depth, head=""):
     up = "../" * depth
     canonical = f"{BASE}/{path}".replace("/index.html", "/")
     doc = f"""<!DOCTYPE html>
@@ -49,10 +49,11 @@ def page(path, title, desc, body, depth):
 <link rel="canonical" href="{esc(canonical)}">
 <link rel="stylesheet" href="{up}style.css">
 {analytics()}
+{head}
 </head>
 <body>
 <header class="top"><a class="brand" href="{up}index.html">{esc(cfg['site_name'])}</a>
-<nav><a href="{up}index.html#all">Appliances</a><a href="{up}guides/index.html">Guides</a><a href="{up}about.html">About</a></nav></header>
+<nav><a href="{up}index.html#all">Appliances</a><a href="{up}compare.html">Compare</a><a href="{up}guides/index.html">Guides</a><a href="{up}about.html">About</a></nav></header>
 <main>
 {body}
 </main>
@@ -72,7 +73,7 @@ def page(path, title, desc, body, depth):
 
 def calculator(watts="", hours="", heading="Running cost calculator"):
     return f"""<section class="calc" data-calc>
-<h2>{esc(heading)}</h2>
+{f"<h2>{esc(heading)}</h2>" if heading else ""}
 <div class="fields">
 <label>Power (watts)<input type="number" min="0" step="any" name="watts" value="{watts}" inputmode="decimal"></label>
 <label>Hours used per day<input type="number" min="0" step="any" name="hours" value="{hours}" inputmode="decimal"></label>
@@ -100,6 +101,23 @@ def affiliate_box(query, label):
 </aside>"""
 
 
+BY_SLUG = {a["slug"]: a for a in appliances}
+
+
+def expand_tokens(text):
+    """{{COST:slug:hours}} -> cost of running slug for hours; {{W:slug}} -> watts; {{PRICE}} -> unit rate;
+    {{KWHCOST:kwh}} -> cost of kwh; {{COSTAT:slug:hours:pence}} -> cost at a given rate."""
+    import re
+    text = text.replace("{{PRICE}}", f"{CUR}{PRICE:.2f}")
+    text = re.sub(r"\{\{KWHCOST:([\d.]+)\}\}", lambda m: money(float(m[1]) * PRICE), text)
+    text = re.sub(r"\{\{W:([\w-]+)\}\}", lambda m: f"{BY_SLUG[m[1]]['watts']:,} W", text)
+    text = re.sub(r"\{\{COST:([\w-]+):([\d.]+)\}\}",
+                  lambda m: money(BY_SLUG[m[1]]["watts"] / 1000 * float(m[2]) * PRICE), text)
+    text = re.sub(r"\{\{COSTAT:([\w-]+):([\d.]+):([\d.]+)\}\}",
+                  lambda m: money(BY_SLUG[m[1]]["watts"] / 1000 * float(m[2]) * float(m[3]) / 100), text)
+    return text
+
+
 def build():
     pages = []
 
@@ -119,10 +137,16 @@ Check the rating plate on your own appliance for its wattage.</p>
 <p>{esc(a['tip'])}</p>
 {affiliate_box(a['product'], 'Want to measure your real usage or upgrade?')}
 <p><a href="../index.html#all">← All appliances</a></p>"""
+        faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f"How much does a {a['name'].lower()} cost to run per hour?",
+             "acceptedAnswer": {"@type": "Answer", "text": f"A typical {a['name'].lower()} uses about {a['watts']:,} W, which costs roughly {money(per_hour)} per hour at {CUR}{PRICE:.2f} per kWh."}},
+            {"@type": "Question", "name": f"How much does a {a['name'].lower()} cost to run per year?",
+             "acceptedAnswer": {"@type": "Answer", "text": f"Used {a['hours']:g} hours a day, about {money(per_day * 365)} a year at {CUR}{PRICE:.2f} per kWh."}}]}
+        head = f'<script type="application/ld+json">{json.dumps(faq)}</script>'
         pages.append(page(f"appliance/{a['slug']}.html",
                           f"How much does a {a['name'].lower()} cost to run? ({date.today().year} UK)",
                           f"{a['name']} running cost per hour, day and year at {CUR}{PRICE:.2f}/kWh, with a free calculator.",
-                          body, 1))
+                          body, 1, head))
 
     # Guides (hand-written HTML fragments in data/guides/*.html, first line = <!-- title | description -->)
     guide_links = []
@@ -130,6 +154,7 @@ Check the rating plate on your own appliance for its wattage.</p>
         raw = g.read_text()
         head, _, content = raw.partition("\n")
         title, desc = [s.strip() for s in head.strip("<!-> ").split("|", 1)]
+        content = expand_tokens(content)
         content = content.replace("{{AMAZON:", "\x00").split("\x00")
         out = content[0]
         for chunk in content[1:]:  # {{AMAZON:query}} -> affiliate URL
@@ -143,6 +168,16 @@ Check the rating plate on your own appliance for its wattage.</p>
     pages.append(page("guides/index.html", "Energy saving guides", "Practical guides to cutting electricity costs at home.",
                       f"<h1>Guides</h1><ul class='guides'>{items}</ul>", 1))
 
+    opts = "".join(f'<option value="{a["watts"]}|{a["hours"]}">{esc(a["name"])}</option>'
+                   for a in sorted(appliances, key=lambda a: a["name"]))
+    side = lambda n: f"""<div class="side"><label>Appliance {n}<select data-pick>{opts}</select></label>
+{calculator("", "", "")}</div>"""
+    pages.append(page("compare.html", "Compare appliance running costs side by side",
+                      "Pick two appliances and compare what they cost to run per hour, day, month and year.",
+                      f"""<h1>Compare two appliances</h1>
+<p class="lede">Pick two appliances, adjust hours and wattage, and see which is cheaper to run.</p>
+<div class="compare">{side("A")}{side("B")}</div>""", 0))
+
     # Home
     rows = "".join(
         f'<tr><td><a href="appliance/{a["slug"]}.html">{esc(a["name"])}</a></td><td>{a["watts"]:,} W</td>'
@@ -151,6 +186,9 @@ Check the rating plate on your own appliance for its wattage.</p>
     home = f"""<h1>{esc(cfg['tagline'])}</h1>
 <p class="lede">Free calculator for the running cost of any electrical appliance. Enter the wattage, how long you use it, and your unit rate.</p>
 {calculator(1000, 1)}
+<h2>Popular guides</h2>
+<ul class="guides">{"".join(f'<li><a href="guides/{g}.html">{esc(t)}</a></li>' for g, t, _ in guide_links)}</ul>
+<p><a href="compare.html">Compare two appliances side by side →</a></p>
 <h2 id="all">Running cost per hour by appliance</h2>
 <p class="small">At {CUR}{PRICE:.2f}/kWh. Tap an appliance for daily and yearly figures.</p>
 <table class="list"><thead><tr><th>Appliance</th><th>Typical power</th><th>Per hour</th></tr></thead><tbody>{rows}</tbody></table>"""

@@ -15,3 +15,15 @@ document.querySelectorAll("[data-calc]").forEach(function (box) {
   box.addEventListener("input", run);
   run();
 });
+document.querySelectorAll("[data-pick]").forEach(function (sel, i) {
+  var calc = sel.closest(".side").querySelector("[data-calc]");
+  sel.selectedIndex = i === 0 ? 0 : Math.min(1, sel.options.length - 1);
+  function apply() {
+    var v = sel.value.split("|");
+    calc.querySelector('[name="watts"]').value = v[0];
+    calc.querySelector('[name="hours"]').value = v[1];
+    calc.dispatchEvent(new Event("input"));
+  }
+  sel.addEventListener("change", apply);
+  apply();
+});
