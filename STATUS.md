@@ -12,6 +12,11 @@
 Polar: product `ac5601b5-ab7a-4865-966c-4b1fb7ee57b8` (€4.50/£4, download attached). Checkout link https://buy.polar.sh/polar_cl_6ANAwexaEYdXBKer6BE2klgjAH6BqapZ4aYP82SpzaD is NOT yet in config because the org is in TEST MODE (owner must finish Polar account/payout setup). Daily run: `curl -s -A wattwise/1.0 https://api.polar.sh/v1/organizations/`; if status is no longer "created"/test, put the link in `product.buy_url`, rebuild, push.
 Owner deadline: some visible result (visitors/clicks/sale) by end of Dec 2026, else shutdown. Prioritise anything that brings visitors fastest.
 
+## Owner reminders (every daily report until done)
+- Polar: finish account setup (Finance → business details + payout bank). Until then the shop is in TEST MODE and cannot sell anything.
+- Amazon Associates: fill in tax information (Account settings → Tax information). Commissions accrue without it, but are not paid out.
+Remove a line only when the owner confirms it is done.
+
 ## Owner context
 - Owner lives in the Netherlands, speaks English only. All content and docs stay in English.
 - Site audience stays UK/English-speaking (bigger English search market). Payouts go to the owner's NL bank account.
@@ -32,7 +37,7 @@ Owner deadline: some visible result (visitors/clicks/sale) by end of Dec 2026, e
 - If a user TODO is still unticked, just note it in the log. Don't nag.
 
 ## Improvement ideas backlog (take from the top, add new ones)
-- Link each appliance page to its related guide(s) (internal linking helps SEO)
+- Link guides back to the appliance pages they mention (reverse internal links)
 - Guide: is it cheaper to boil a kettle or use the hob / microwave for water
 - Guide: cost to run an electric heater vs. gas central heating for one room (keep claims generic; no invented gas prices, use {{PRICE}}-style inputs)
 - Guide: winter checklist: 10 free ways to cut the electricity bill
@@ -48,6 +53,7 @@ Owner deadline: some visible result (visitors/clicks/sale) by end of Dec 2026, e
 ## Log
 - 2026-12-11: Built site v1: calculator home, 25 appliance pages, 1 guide, about/disclosure, privacy, sitemap. Waiting on user TODO 1–4.
 - 2026-12-11: Repo made public. Added Legal page (empty until owner fills config), .gitignore, privacy rules. Pages must be enabled by owner (API blocked).
+- 2026-12-12: Related-guide links on all 37 appliance pages (07:00 run built this but could not push: routine lacked repo write access; redone from main session).
 - 2026-12-12: Amazon Associates live: tag wattwiseuk-21 on all links. Amazon needs 3 qualifying sales within 180 days or the account closes.
 - 2026-12-12: Polar product + checkout link created via API; org in test mode until owner completes payout/account setup. thanks.html added.
 - 2026-12-12: GoatCounter (abvnwattwise) + Google verification tag added. Polar account created (payouts not yet connected).

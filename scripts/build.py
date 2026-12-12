@@ -130,8 +130,28 @@ works out every appliance's yearly cost, tracks your meter readings and shows wh
 <p><a class="btn" href="{up}planner.html">See what's inside →</a></p></aside>"""
 
 
+def guide_meta():
+    """(stem, title, appliance slugs referenced via tokens) for each guide, used for related-guide links."""
+    import re
+    out = []
+    for g in sorted((DATA / "guides").glob("*.html")):
+        head, _, content = g.read_text().partition("\n")
+        title = head.strip("<!-> ").split("|", 1)[0].strip()
+        out.append((g.stem, title, set(re.findall(r"\{\{(?:W|COST|COSTAT):([\w-]+)", content))))
+    return out
+
+
+def related_guides(slug, meta):
+    rel = [(s, t) for s, t, used in meta if slug in used]
+    if not rel:  # every appliance page still gets one useful guide
+        rel = [(s, t) for s, t, _ in meta if s == "plug-in-energy-monitors"]
+    items = "".join(f'<li><a href="../guides/{s}.html">{esc(t)}</a></li>' for s, t in rel)
+    return f'<h2>Related guides</h2><ul class="guides">{items}</ul>' if items else ""
+
+
 def build():
     pages = []
+    gmeta = guide_meta()
 
     # Appliance pages
     for a in appliances:
@@ -148,6 +168,7 @@ Check the rating plate on your own appliance for its wattage.</p>
 <h2>Ways to cut the cost</h2>
 <p>{esc(a['tip'])}</p>
 {affiliate_box(a['product'], 'Want to measure your real usage or upgrade?')}
+{related_guides(a['slug'], gmeta)}
 {promo("../")}
 <p><a href="../index.html#all">← All appliances</a></p>"""
         faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
