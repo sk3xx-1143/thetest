@@ -118,6 +118,17 @@ def expand_tokens(text):
     return text
 
 
+PROD = cfg["product"]
+
+
+def promo(up):
+    if not PROD["payhip_url"]:
+        return ""
+    return f"""<aside class="promo"><p><strong>Want the full picture for your home?</strong> The {esc(PROD['name'])} spreadsheet
+works out every appliance's yearly cost, tracks your meter readings and shows what your savings plan is worth. {esc(PROD['price'])}, instant download.</p>
+<p><a class="btn" href="{up}planner.html">See what's inside →</a></p></aside>"""
+
+
 def build():
     pages = []
 
@@ -136,6 +147,7 @@ Check the rating plate on your own appliance for its wattage.</p>
 <h2>Ways to cut the cost</h2>
 <p>{esc(a['tip'])}</p>
 {affiliate_box(a['product'], 'Want to measure your real usage or upgrade?')}
+{promo("../")}
 <p><a href="../index.html#all">← All appliances</a></p>"""
         faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": f"How much does a {a['name'].lower()} cost to run per hour?",
@@ -178,6 +190,24 @@ Check the rating plate on your own appliance for its wattage.</p>
 <p class="lede">Pick two appliances, adjust hours and wattage, and see which is cheaper to run.</p>
 <div class="compare">{side("A")}{side("B")}</div>""", 0))
 
+    buy = (f'<p><a class="btn" href="{esc(PROD["payhip_url"])}" rel="noopener">Buy for {esc(PROD["price"])} →</a></p>'
+           '<p class="small">Secure checkout and instant download via Payhip. Works in Excel, Google Sheets, Numbers and LibreOffice.</p>'
+           if PROD["payhip_url"] else '<p><strong>Available soon.</strong></p>')
+    pages.append(page("planner.html", f"{PROD['name']}: spreadsheet for your whole home",
+                      "A ready-made spreadsheet that works out what every appliance costs you per year, tracks meter readings and plans savings.",
+                      f"""<h1>{esc(PROD['name'])}</h1>
+<p class="lede">The calculators on this site do one appliance at a time. This spreadsheet does your whole home, and keeps track month by month.</p>
+{buy}
+<h2>What's inside</h2>
+<ul>
+<li><strong>Appliances:</strong> {len(appliances)} common appliances pre-filled with typical wattages. Set what you own and how often you use it, and see each one's cost per year and share of your bill.</li>
+<li><strong>Meter tracker:</strong> enter a reading each month; it works out kWh per day, cost including standing charge, and change vs last month.</li>
+<li><strong>Savings plan:</strong> 11 practical actions with estimated yearly savings. Mark the ones you'll do and see the total.</li>
+<li><strong>Tariff check:</strong> would a day/night tariff save you money? Enter your usage and rates and get a clear answer.</li>
+</ul>
+<p>Everything uses your own unit rate and standing charge. No sign-up, no app, no data leaves your computer.</p>
+<p class="small">Figures are estimates based on typical appliance ratings; your real costs depend on your appliances and habits.</p>""", 0))
+
     # Home
     rows = "".join(
         f'<tr><td><a href="appliance/{a["slug"]}.html">{esc(a["name"])}</a></td><td>{a["watts"]:,} W</td>'
@@ -189,6 +219,7 @@ Check the rating plate on your own appliance for its wattage.</p>
 <h2>Popular guides</h2>
 <ul class="guides">{"".join(f'<li><a href="guides/{g}.html">{esc(t)}</a></li>' for g, t, _ in guide_links)}</ul>
 <p><a href="compare.html">Compare two appliances side by side →</a></p>
+{promo("")}
 <h2 id="all">Running cost per hour by appliance</h2>
 <p class="small">At {CUR}{PRICE:.2f}/kWh. Tap an appliance for daily and yearly figures.</p>
 <table class="list"><thead><tr><th>Appliance</th><th>Typical power</th><th>Per hour</th></tr></thead><tbody>{rows}</tbody></table>"""
