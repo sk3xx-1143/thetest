@@ -10,10 +10,10 @@
   "goatcounter_code": "",
   "legal": {
     "_note": "PUBLIC: everything here is shown on docs/legal.html. Only fill what Dutch law requires for a business website (BW 3:15d).",
-    "trade_name": "",
-    "kvk_number": "",
-    "btw_id": "",
-    "address": "",
-    "contact_email": ""
+    "trade_name": "ABV Nexus",
+    "kvk_number": "93982690",
+    "btw_id": "NL005055594B02",
+    "address": "Schalk Burgerstraat 24, 5025 BR Tilburg, Netherlands",
+    "contact_email": "northerngoose@proton.me"
   }
 }

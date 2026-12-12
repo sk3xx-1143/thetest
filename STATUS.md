@@ -41,5 +41,6 @@
 ## Log
 - 2026-12-11: Built site v1: calculator home, 25 appliance pages, 1 guide, about/disclosure, privacy, sitemap. Waiting on user TODO 1–4.
 - 2026-12-11: Repo made public. Added Legal page (empty until owner fills config), .gitignore, privacy rules. Pages must be enabled by owner (API blocked).
+- 2026-12-12: Site live at sk3xx-1143.github.io/thetest. Legal page filled (ABV Nexus). Owner wants visible results within this month or shutdown.
 - 2026-12-12: Big build batch: +12 appliances (37), compare tool, FAQ JSON-LD, 5 data-driven guides, guide tokens, home page guide links. 49 pages.
 - 2026-12-11: Schedule moved to ~07:00 Amsterdam. Budget rule (€0 until earnings) and lean-run rule added.
