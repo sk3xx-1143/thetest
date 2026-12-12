@@ -122,7 +122,7 @@ PROD = cfg["product"]
 
 
 def promo(up):
-    if not PROD["payhip_url"]:
+    if not PROD["buy_url"]:
         return ""
     return f"""<aside class="promo"><p><strong>Want the full picture for your home?</strong> The {esc(PROD['name'])} spreadsheet
 works out every appliance's yearly cost, tracks your meter readings and shows what your savings plan is worth. {esc(PROD['price'])}, instant download.</p>
@@ -190,9 +190,9 @@ Check the rating plate on your own appliance for its wattage.</p>
 <p class="lede">Pick two appliances, adjust hours and wattage, and see which is cheaper to run.</p>
 <div class="compare">{side("A")}{side("B")}</div>""", 0))
 
-    buy = (f'<p><a class="btn" href="{esc(PROD["payhip_url"])}" rel="noopener">Buy for {esc(PROD["price"])} →</a></p>'
-           '<p class="small">Secure checkout and instant download via Payhip. Works in Excel, Google Sheets, Numbers and LibreOffice.</p>'
-           if PROD["payhip_url"] else '<p><strong>Available soon.</strong></p>')
+    buy = (f'<p><a class="btn" href="{esc(PROD["buy_url"])}" rel="noopener">Buy for {esc(PROD["price"])} →</a></p>'
+           '<p class="small">Secure checkout and instant download via Polar. Works in Excel, Google Sheets, Numbers and LibreOffice.</p>'
+           if PROD["buy_url"] else '<p><strong>Available soon.</strong></p>')
     pages.append(page("planner.html", f"{PROD['name']}: spreadsheet for your whole home",
                       "A ready-made spreadsheet that works out what every appliance costs you per year, tracks meter readings and plans savings.",
                       f"""<h1>{esc(PROD['name'])}</h1>

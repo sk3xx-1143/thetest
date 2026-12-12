@@ -20,6 +20,6 @@
   "product": {
     "name": "Home Energy Cost Planner",
     "price": "£4",
-    "payhip_url": ""
+    "buy_url": ""
   }
 }
