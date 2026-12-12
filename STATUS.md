@@ -12,6 +12,18 @@
 Polar: product `ac5601b5-ab7a-4865-966c-4b1fb7ee57b8` (€4.50/£4, download attached). Checkout link https://buy.polar.sh/polar_cl_6ANAwexaEYdXBKer6BE2klgjAH6BqapZ4aYP82SpzaD is NOT yet in config because the org is in TEST MODE (owner must finish Polar account/payout setup). Daily run: `curl -s -A wattwise/1.0 https://api.polar.sh/v1/organizations/`; if status is no longer "created"/test, put the link in `product.buy_url`, rebuild, push.
 Owner deadline: some visible result (visitors/clicks/sale) by end of Dec 2026, else shutdown. Prioritise anything that brings visitors fastest.
 
+## Growth plan: a portfolio, not one project
+- **Mon–Sat:** one improvement to an existing earner (traffic, clicks, conversion).
+- **Sunday:** launch or advance ONE new income stream from the pipeline below (still €0, owner does account setups only).
+- **1st of each month:** review every stream with data (GoatCounter visits, Polar orders, owner-reported Amazon); cut what has had nothing for 8+ weeks, double down on what works. Record decisions here.
+
+### New-stream pipeline (top = next Sunday)
+1. More Polar products, reusing the planner engine: "Winter Heating Cost Planner", "Household Budget Planner (UK)", then a bundle at a higher price. (Needs Polar live.)
+2. Second calculator section on the same site in a bigger niche: EV charging / car running costs UK (high search volume, high-value affiliate products like chargers and cables).
+3. Free embeddable calculator widget other sites can paste in, with a link back (brings visitors and Google authority for free).
+4. Seasonal pages ahead of time (summer: fans/aircon costs; spring: solar/battery payback) so they rank when demand arrives.
+5. Explore once there is traffic: email list (needs a free account), more affiliate programmes beyond Amazon.
+
 ## Owner reminders (every daily report until done)
 - Polar: finish account setup (Finance → business details + payout bank). Until then the shop is in TEST MODE and cannot sell anything.
 - Amazon Associates: fill in tax information (Account settings → Tax information). Commissions accrue without it, but are not paid out.
