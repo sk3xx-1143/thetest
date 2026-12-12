@@ -209,6 +209,11 @@ Check the rating plate on your own appliance for its wattage.</p>
 <p>Everything uses your own unit rate and standing charge. No sign-up, no app, no data leaves your computer.</p>
 <p class="small">Figures are estimates based on typical appliance ratings; your real costs depend on your appliances and habits.</p>""", 0))
 
+    pages.append(page("thanks.html", "Thank you for your purchase", "Purchase confirmation.", """<h1>Thank you!</h1>
+<p class="lede">Your Home Energy Cost Planner is ready. You'll get an email from Polar with your download link, and you can also download it from the confirmation page.</p>
+<p>Start on the <strong>Start here</strong> tab, then enter your unit rate on the <strong>Settings</strong> tab.</p>
+<p>Any problem? Email the address on our <a href="legal.html">legal page</a>.</p>""", 0, '<meta name="robots" content="noindex">'))
+
     # Home
     rows = "".join(
         f'<tr><td><a href="appliance/{a["slug"]}.html">{esc(a["name"])}</a></td><td>{a["watts"]:,} W</td>'
