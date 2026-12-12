@@ -7,7 +7,7 @@
   "price_note": "Default is an approximate UK unit rate. Enter the rate from your own bill for an exact figure.",
   "amazon_tag": "",
   "amazon_domain": "www.amazon.co.uk",
-  "goatcounter_code": "",
+  "goatcounter_code": "abvnwattwise",
   "legal": {
     "_note": "PUBLIC: everything here is shown on docs/legal.html. Only fill what Dutch law requires for a business website (BW 3:15d).",
     "trade_name": "ABV Nexus",
@@ -21,5 +21,6 @@
     "name": "Home Energy Cost Planner",
     "price": "£4",
     "buy_url": ""
-  }
+  },
+  "google_site_verification": "MWbZENW2xyyiKJZ0ceB1Vi58N7ArZZ61Q5yawhBmk7w"
 }

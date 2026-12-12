@@ -49,6 +49,7 @@ def page(path, title, desc, body, depth, head=""):
 <link rel="canonical" href="{esc(canonical)}">
 <link rel="stylesheet" href="{up}style.css">
 {analytics()}
+{'<meta name="google-site-verification" content="' + esc(cfg["google_site_verification"]) + '">' if path == "index.html" and cfg.get("google_site_verification") else ""}
 {head}
 </head>
 <body>

@@ -47,6 +47,7 @@ Owner deadline: some visible result (visitors/clicks/sale) by end of Dec 2026, e
 ## Log
 - 2026-12-11: Built site v1: calculator home, 25 appliance pages, 1 guide, about/disclosure, privacy, sitemap. Waiting on user TODO 1–4.
 - 2026-12-11: Repo made public. Added Legal page (empty until owner fills config), .gitignore, privacy rules. Pages must be enabled by owner (API blocked).
+- 2026-12-12: GoatCounter (abvnwattwise) + Google verification tag added. Polar account created (payouts not yet connected).
 - 2026-12-12: Pivot to 3 streams (affiliate + £4 planner + IndexNow). Planner built (private/), product page live as 'available soon'. IndexNow accepted 49 URLs (202).
 - 2026-12-12: Site live at sk3xx-1143.github.io/thetest. Legal page filled (ABV Nexus). Owner wants visible results within this month or shutdown.
 - 2026-12-12: Big build batch: +12 appliances (37), compare tool, FAQ JSON-LD, 5 data-driven guides, guide tokens, home page guide links. 49 pages.
