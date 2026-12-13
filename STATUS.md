@@ -19,7 +19,7 @@ Owner deadline: some visible result (visitors/clicks/sale) by end of Dec 2026, e
 
 ### New-stream pipeline (top = next Sunday)
 1. More Polar products, reusing the planner engine: "Winter Heating Cost Planner", "Household Budget Planner (UK)", then a bundle at a higher price. (Needs Polar live.)
-2. Second calculator section on the same site in a bigger niche: EV charging / car running costs UK (high search volume, high-value affiliate products like chargers and cables).
+2. EV charging / car running costs UK. STARTED 2026-12-13 with guide `ev-charging-cost-at-home`. Next: EV cost-per-mile calculator page (battery kWh, mi/kWh, rate) + more EV guides (granny vs wallbox, petrol vs EV cost per mile with user inputs).
 3. Free embeddable calculator widget other sites can paste in, with a link back (brings visitors and Google authority for free).
 4. Seasonal pages ahead of time (summer: fans/aircon costs; spring: solar/battery payback) so they rank when demand arrives.
 5. Explore once there is traffic: email list (needs a free account), more affiliate programmes beyond Amazon.
@@ -63,6 +63,7 @@ Remove a line only when the owner confirms it is done.
 - Once earnings exist: double down on page types that bring clicks.
 
 ## Log
+- 2026-12-13 (Sun, new stream): Started EV stream: guide 'How much does it cost to charge an electric car at home' (full charge + cost per mile, charger/cable affiliate links). Polar still test mode, 0 orders. 52 pages.
 - 2026-12-11: Built site v1: calculator home, 25 appliance pages, 1 guide, about/disclosure, privacy, sitemap. Waiting on user TODO 1–4.
 - 2026-12-11: Repo made public. Added Legal page (empty until owner fills config), .gitignore, privacy rules. Pages must be enabled by owner (API blocked).
 - 2026-12-12: Related-guide links on all 37 appliance pages (07:00 run built this but could not push: routine lacked repo write access; redone from main session).
