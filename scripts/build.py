@@ -188,7 +188,14 @@ Check the rating plate on your own appliance for its wattage.</p>
         raw = g.read_text()
         head, _, content = raw.partition("\n")
         title, desc = [s.strip() for s in head.strip("<!-> ").split("|", 1)]
+        import re
+        used = dict.fromkeys(re.findall(r"\{\{(?:W|COST|COSTAT):([\w-]+)|appliance/([\w-]+)\.html", content))
+        slugs = [s for pair in used for s in pair if s in BY_SLUG]
         content = expand_tokens(content)
+        if slugs:  # reverse internal links: guide -> appliance calculators it mentions
+            content += ('<h2>Appliance cost calculators in this guide</h2><ul class="guides">'
+                        + "".join(f'<li><a href="../appliance/{s}.html">{esc(BY_SLUG[s]["name"])} running cost</a></li>'
+                                  for s in dict.fromkeys(slugs)) + "</ul>")
         content = content.replace("{{AMAZON:", "\x00").split("\x00")
         out = content[0]
         for chunk in content[1:]:  # {{AMAZON:query}} -> affiliate URL

@@ -49,7 +49,6 @@ Remove a line only when the owner confirms it is done.
 - If a user TODO is still unticked, just note it in the log. Don't nag.
 
 ## Improvement ideas backlog (take from the top, add new ones)
-- Link guides back to the appliance pages they mention (reverse internal links)
 - Guide: is it cheaper to boil a kettle or use the hob / microwave for water
 - Guide: cost to run an electric heater vs. gas central heating for one room (keep claims generic; no invented gas prices, use {{PRICE}}-style inputs)
 - Guide: winter checklist: 10 free ways to cut the electricity bill
@@ -63,6 +62,7 @@ Remove a line only when the owner confirms it is done.
 - Once earnings exist: double down on page types that bring clicks.
 
 ## Log
+- 2026-12-14: Reverse internal links: guides now end with links to the appliance calculators they mention (auto from tokens/links in build.py). Polar still test mode, 0 orders.
 - 2026-12-13 (Sun, new stream): Started EV stream: guide 'How much does it cost to charge an electric car at home' (full charge + cost per mile, charger/cable affiliate links). Polar still test mode, 0 orders. 52 pages.
 - 2026-12-11: Built site v1: calculator home, 25 appliance pages, 1 guide, about/disclosure, privacy, sitemap. Waiting on user TODO 1–4.
 - 2026-12-11: Repo made public. Added Legal page (empty until owner fills config), .gitignore, privacy rules. Pages must be enabled by owner (API blocked).
