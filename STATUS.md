@@ -49,7 +49,6 @@ Remove a line only when the owner confirms it is done.
 - If a user TODO is still unticked, just note it in the log. Don't nag.
 
 ## Improvement ideas backlog (take from the top, add new ones)
-- Guide: winter checklist: 10 free ways to cut the electricity bill
 - More appliances: towel rail, electric fireplace, fish tank pump, PS5/Xbox specific, monitor, soundbar, phone charger, electric toothbrush, ebike charger
 - Add Open Graph tags (og:title/description) for nicer link sharing
 - Guide tokens available: {{PRICE}}, {{W:slug}}, {{COST:slug:hours}}, {{COSTAT:slug:hours:pence}}, {{KWHCOST:kwh}}, {{AMAZON:query}}
@@ -60,6 +59,7 @@ Remove a line only when the owner confirms it is done.
 - Once earnings exist: double down on page types that bring clicks.
 
 ## Log
+- 2026-12-17: Guide 'Winter checklist: 10 free ways to cut your electricity bill' (token-computed savings, links to 6 guides + appliance pages; heated throw/draught excluder affiliate links). Polar still test mode, 0 orders. 55 pages.
 - 2026-12-16: Guide 'Electric heater or gas central heating for one room?' (measure-your-own gas cost method, no invented gas prices; heater/TRV affiliate links). Polar still test mode, 0 orders. 54 pages.
 - 2026-12-15: Guide 'Kettle, hob or microwave: cheapest way to boil water' (physics-based minimum cost, method comparison, kettle/monitor affiliate links). Polar still test mode, 0 orders. 53 pages.
 - 2026-12-14: Reverse internal links: guides now end with links to the appliance calculators they mention (auto from tokens/links in build.py). Polar still test mode, 0 orders.
